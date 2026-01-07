@@ -1,0 +1,400 @@
+:root {
+  /* Color Palette Refined (User View: Teal/Green) */
+  --bg: #f5f7fa; /* Lighter, cleaner background */
+  --surface: #ffffff;
+  --text: #1f2937; /* Darker text for better contrast */
+  --muted: #6b7280;
+  --primary: #10b981; /* Teal/Green Primary - suggests health, safety, and action (User View) */
+  --accent: #059669;
+  --secondary: #3b82f6; /* Blue for secondary actions/links */
+  --danger: #ef4444;
+
+  /* Design Tokens - Tăng độ rõ ràng của đường viền */
+  --radius: 12px;
+  --border: #d1d5db; /* Tăng độ đậm của border */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08); /* Tăng độ rõ của shadow */
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.12); /* Tăng độ rõ của shadow */
+  --container-width: 1200px;
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+h1, h2, h3 { margin-top: 0; line-height: 1.2; font-weight: 700; }
+
+a { color: var(--secondary); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--primary); text-decoration: underline; }
+
+.container { max-width: var(--container-width); margin: 0 auto; padding: 0 24px; }
+
+/* ===== Header / Nav (User View) ===== */
+header { background: var(--surface); padding: 12px 0; box-shadow: var(--shadow-sm); border-bottom: 1px solid var(--border); }
+.header-container { display: flex; justify-content: space-between; align-items: center; max-width: var(--container-width); margin: 0 auto; padding: 0 24px; }
+
+.header-branding { display: flex; flex-direction: column; gap: 4px; }
+.header-branding h1 { margin: 0; color: var(--accent); font-size: 1.5rem; letter-spacing: -0.5px; }
+.header-branding p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+nav ul li a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+nav ul li a:hover {
+  background: rgba(16, 185, 129, 0.08); /* primary 100 */
+  color: var(--accent);
+  text-decoration: none;
+}
+nav ul li a.active {
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== Main content & Sections (User View) ===== */
+main { max-width: var(--container-width); margin: 32px auto; padding: 0 24px; }
+.card {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border); 
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+  transition: box-shadow 0.3s ease;
+}
+.card h2 { margin-bottom: 16px; color: var(--accent); font-size: 1.4rem; }
+
+/* Status Section - Highlighted */
+.status-section {
+  background: linear-gradient(135deg, var(--surface) 0%, #f0fdf4 100%); 
+  border-left: 6px solid var(--primary);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15); 
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* ... (Rest of User View/Form styles are kept as is) ... */
+
+/* ===== Vaccine Cards (User View) ===== */
+.vaccine-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+.vaccine-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border); 
+  padding: 20px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px; 
+}
+.vaccine-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15); 
+  border-color: var(--primary); 
+}
+.vaccine-card h3 {
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.vaccine-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+/* Button CTA for cards */
+.btn-register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  transition: all 0.2s ease;
+}
+.btn-register:hover {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--primary) 100%);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+/* ===== Registration Form Styles (User View) ===== */
+
+body.register-vaccine { 
+  background: var(--bg); 
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; 
+  color: var(--text); 
+}
+.reg-container { max-width: 820px; margin: 32px auto; padding: 0 20px; }
+.reg-card { 
+  background: var(--surface); 
+  border: 1px solid var(--border); 
+  border-radius: var(--radius); 
+  padding: 28px 32px; 
+  box-shadow: var(--shadow-md); 
+}
+.reg-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } 
+.form-row input[type="text"], .form-row input[type="email"], .form-row input[type="password"], 
+.form-row input[type="date"], .form-row input[type="time"], .form-row input[type="datetime-local"], 
+.form-row select, .form-row textarea {
+    padding: 12px 14px; 
+    border-radius: 8px; 
+    border: 1px solid var(--border); 
+    background: #f9fafb; 
+    outline: none; 
+    font-size: 0.95rem; 
+    color: var(--text);
+    transition: all 0.2s;
+}
+
+/* subtle focus states */
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { 
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); 
+    border-color: var(--primary); 
+    background: var(--surface);
+}
+
+/* ===== DOCTOR DASHBOARD STYLES (Blue/Cyan palette) ===== */
+
+body.doctor-dashboard { 
+  /* Redefine variables for Doctor's view */
+  --bg: #f6f9fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --primary: #0b79d0; /* Doctor's Primary (Blue) */
+  --accent: #06b6d4; /* Doctor's Accent (Cyan) */
+  --success: #16a34a;
+  --danger: #ef4444;
+  --border: #c9d2db; 
+  --radius: 10px;
+  --gap: 16px;
+  --text: #0f1724;
+
+  background: var(--bg); 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; 
+  color: var(--text); 
+}
+/* ... (Rest of Doctor Dashboard styles are kept as is) ... */
+
+/* * ===== ADMIN DASHBOARD STYLES (Dark Blue/Purple Palette) ===== */
+/* Adding a specific class to the body for Admin View to control scoping */
+body.admin-dashboard {
+    /* Define Admin Palette: Professional, Authority (Darker/Blue-Purple) */
+    --admin-primary: #5850ec; /* Indigo/Purple Main */
+    --admin-accent: #7c3aed; /* Deeper Purple Accent */
+    --admin-bg: #f0f4f8;
+    --admin-surface: #ffffff;
+    --admin-text: #1e293b;
+    --admin-border: #e2e8f0;
+
+    background: var(--admin-bg);
+    color: var(--admin-text);
+}
+
+/* Admin Header */
+body.admin-dashboard header {
+    background: var(--admin-surface);
+    padding: 20px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-bottom: 3px solid var(--admin-primary); /* Bold primary line */
+}
+body.admin-dashboard header h1 {
+    color: var(--admin-primary);
+    font-size: 1.8rem;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+body.admin-dashboard header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: var(--container-width);
+    margin: 4px auto 0;
+    padding: 0 24px;
+}
+
+/* Admin Navigation Bar */
+body.admin-dashboard nav {
+    background: var(--admin-surface);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--admin-border);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+body.admin-dashboard nav ul {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    max-width: var(--container-width);
+    gap: 16px;
+}
+body.admin-dashboard nav ul li a {
+    color: var(--admin-text);
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+}
+body.admin-dashboard nav ul li a:hover {
+    background: #eef2ff; /* Lightest blue-purple */
+    color: var(--admin-primary);
+    text-decoration: none;
+    border-color: #c7d2fe;
+}
+/* Active state simulation (can be added dynamically via PHP if current page) */
+/* body.admin-dashboard nav ul li a.active {
+    background: var(--admin-primary);
+    color: #fff;
+    font-weight: 600;
+} */
+
+
+/* Admin Main Content Layout */
+body.admin-dashboard main {
+    padding: 30px 24px;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+body.admin-dashboard h2 {
+    color: var(--admin-primary);
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+body.admin-dashboard h3 {
+    color: var(--admin-accent);
+    font-size: 1.25rem;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+/* Admin Info Cards/Sections */
+body.admin-dashboard section {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Highlighted Summary (Total Stock) */
+body.admin-dashboard > div { /* Targeting the div showing total stock */
+    background: #fdf2f8; /* Light pink-purple background */
+    border: 1px solid #fbcfe8;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--admin-text);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.05);
+}
+body.admin-dashboard > div h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--admin-primary);
+}
+
+
+/* Admin Table Styles (Vaccine List) */
+body.admin-dashboard table {
+    width: 100%;
+    border-collapse: separate; /* Sử dụng separate để có border-radius */
+    border-spacing: 0;
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 10px;
+    overflow: hidden; /* Quan trọng để border-radius hoạt động */
+}
+body.admin-dashboard table thead tr {
+    background-color: #f8fafc; /* Rất nhẹ */
+}
+body.admin-dashboard table th, 
+body.admin-dashboard table td {
+    text-align: left;
+    padding: 12px 15px;
+    border-bottom: 1px solid #f1f5f9;
+}
+body.admin-dashboard table th {
+    color: var(--admin-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+body.admin-dashboard table tbody tr:last-child td {
+    border-bottom: none;
+}
+body.admin-dashboard table tbody tr:hover {
+    background-color: #fefcfd; /* Nổi bật khi hover */
+}
+
+
+/* Footer Admin */
+body.admin-dashboard footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 1px solid var(--admin-border);
+    color: var(--muted);
+    font-size: 0.85rem;
+    background: var(--admin-surface);
+}
+
+
+/* Responsive Adjustments for Admin */
+@media (max-width: 768px) {
+    body.admin-dashboard header h1,
+    body.admin-dashboard header p,
+    body.admin-dashboard nav ul {
+        padding: 0 16px;
+    }
+    body.admin-dashboard nav ul {
+        flex-direction: column;
+        gap: 6px;
+    }
+    body.admin-dashboard main {
+        padding: 20px 16px;
+    }
+    body.admin-dashboard table th,
+    body.admin-dashboard table td {
+        padding: 8px 10px;
+    }
+}

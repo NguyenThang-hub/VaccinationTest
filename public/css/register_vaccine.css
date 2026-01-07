@@ -1,0 +1,269 @@
+/* =========================================
+   FILE: public/css/register_vaccine.css
+   THEME: Medical Glassmorphism (Modern UI)
+   ========================================= */
+
+:root {
+    --primary-color: #00d2ff;       /* Màu xanh y tế sáng (Neon Teal) */
+    --secondary-color: #3a7bd5;     /* Xanh dương đậm */
+    --text-color: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --input-bg: rgba(0, 0, 0, 0.3); /* Nền input tối màu để nổi trên kính */
+    --error-color: #ff6b6b;
+}
+
+/* 1. RESET & BODY */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body.register-vaccine {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Hình nền Gradient Y tế (Nếu không dùng Video) */
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    background-attachment: fixed;
+    background-size: cover;
+    padding: 20px;
+}
+
+/* 2. KHUNG CHỨA (WRAPPER) */
+.reg-container {
+    width: 100%;
+    max-width: 600px; /* Rộng hơn form login một chút vì nhiều trường */
+    perspective: 1000px; /* Chuẩn bị cho animation 3D */
+}
+
+/* 3. THẺ FORM (GLASS CARD) */
+.reg-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px); /* Hiệu ứng làm mờ nền sau lưng */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    color: var(--text-color);
+    
+    /* Animation khi hiện ra */
+    animation: slideUpFade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 4. TYPOGRAPHY */
+.reg-card h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    
+    /* Hiệu ứng chữ Gradient */
+    background: linear-gradient(to right, #fff, var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* 5. FORM LAYOUT */
+.form-row {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column; /* Mặc định xếp dọc */
+}
+
+.form-row label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    padding-left: 5px;
+}
+
+/* 6. INPUTS & SELECTS */
+input[type="text"],
+input[type="date"],
+input[type="time"],
+select {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: var(--input-bg);
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    
+    /* Xóa style mặc định của trình duyệt */
+    appearance: none; 
+    -webkit-appearance: none;
+}
+
+/* Select cần thêm icon mũi tên tùy chỉnh vì đã xóa appearance */
+select {
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px top 50%;
+    background-size: 12px auto;
+}
+
+/* Option trong select (Trình duyệt thường ép màu trắng nền, nên set chữ đen cho dễ đọc) */
+option {
+    background: #fff;
+    color: #333;
+}
+
+/* Hiệu ứng Focus */
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Placeholder màu nhạt */
+::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+}
+
+/* 7. XỬ LÝ DATE & TIME (ĐẶC BIỆT CHO TRÌNH DUYỆT) */
+/* Đổi màu icon lịch/đồng hồ sang trắng */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Helper Text */
+.help {
+    font-size: 0.85rem;
+    color: #bbb;
+    margin: 8px 0;
+    font-style: italic;
+}
+
+/* 8. XỬ LÝ DÒNG NGÀY & GIỜ (Để nằm ngang đẹp hơn) */
+/* CSS Selector: Tìm div form-row nào có chứa input date */
+.form-row:has(input[type="date"]) {
+    flex-direction: row; /* Chuyển sang hàng ngang */
+    gap: 20px; /* Khoảng cách giữa 2 ô */
+    align-items: flex-end; /* Căn đáy */
+}
+
+/* Nếu trình duyệt cũ không hỗ trợ :has, dùng fallback */
+@media screen and (min-width: 768px) {
+    /* Cách thủ công: Nếu bạn biết chắc chắn dòng thứ 3 chứa date/time */
+    .form-row:nth-of-type(3) { 
+        flex-direction: row;
+        gap: 20px;
+    }
+    .form-row:nth-of-type(3) > input,
+    .form-row:nth-of-type(3) > label {
+        flex: 1; /* Chia đều không gian */
+        width: auto;
+    }
+    /* Label cần xử lý riêng để không bị kéo giãn */
+    .form-row:nth-of-type(3) {
+        flex-wrap: wrap; /* Cho phép xuống dòng nếu cần */
+    }
+    /* Kỹ thuật Grid để label nằm đúng trên input */
+    .form-row:nth-of-type(3) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 20px; /* Hàng - Cột */
+    }
+}
+
+/* 9. BUTTONS */
+.btn {
+    padding: 14px 25px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Hiệu ứng nảy */
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    display: inline-block;
+}
+
+/* Nút Submit */
+.btn-primary {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
+    flex: 2; /* Chiếm 2 phần */
+    margin-right: 15px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 210, 255, 0.5);
+}
+
+/* Nút Hủy */
+.btn-ghost {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.3);
+    color: #ddd;
+    flex: 1; /* Chiếm 1 phần */
+}
+
+.btn-ghost:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: #fff;
+    color: #fff;
+}
+
+/* Dòng chứa nút */
+.form-row:last-child {
+    flex-direction: row;
+    margin-top: 20px;
+    align-items: center;
+}
+
+/* 10. RESPONSIVE */
+@media (max-width: 600px) {
+    .reg-card {
+        padding: 30px 20px;
+    }
+    .form-row:nth-of-type(3) {
+        display: flex;
+        flex-direction: column; /* Mobile thì cho Date Time dọc lại */
+    }
+    .form-row:last-child {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .btn {
+        width: 100%;
+        margin-right: 0;
+    }
+}

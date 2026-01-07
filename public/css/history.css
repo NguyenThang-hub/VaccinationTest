@@ -1,0 +1,70 @@
+/* =========================================
+   THÊM CSS CHO TRANG HISTORY (TABLE STYLE)
+   ========================================= */
+
+.table-responsive {
+    overflow-x: auto; /* Giúp bảng không bị vỡ trên điện thoại */
+}
+
+.glass-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    color: #e0e0e0;
+}
+
+/* Định dạng tiêu đề cột */
+.glass-table thead tr {
+    border-bottom: 2px solid var(--primary);
+}
+
+.glass-table th {
+    text-align: left;
+    padding: 18px 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--primary); /* Màu xanh neon */
+    letter-spacing: 1px;
+}
+
+/* Định dạng các dòng dữ liệu */
+.glass-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Đường kẻ mờ */
+    vertical-align: middle;
+}
+
+/* Hiệu ứng khi di chuột vào dòng */
+.glass-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    transition: background-color 0.2s;
+}
+
+/* Các chi tiết nhỏ cho đẹp */
+.highlight-date {
+    font-family: monospace;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.badge-dose {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.status-tag.success {
+    background: rgba(0, 255, 135, 0.15);
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}

@@ -1,0 +1,61 @@
+/* Polished styles for my_registrations.php */
+:root{
+  --bg: #f5f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #0b79d0;
+  --accent-weak: #dff3ff;
+  --border: #e6edf3;
+  --radius: 12px;
+  --gap: 16px;
+  --text: #0f1724;
+}
+
+html,body{ height:100%; }
+body{ background:var(--bg); font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:var(--text); margin:0; }
+.container{ max-width:1100px; margin:28px auto; padding:20px; }
+section h2{ color:var(--accent); margin:0 0 8px 0; font-size:1.45rem; }
+
+.requests-table{ border-radius:var(--radius); overflow:hidden; box-shadow:0 8px 30px rgba(12,22,40,0.06); }
+.requests-table table{ width:100%; border-collapse:separate; border-spacing:0; background:var(--card); }
+.requests-table thead th{ text-align:left; padding:14px 18px; background:linear-gradient(180deg,#fff,#fbfdff); color:var(--text); font-weight:700; border-bottom:1px solid var(--border); }
+.requests-table tbody td{ padding:12px 18px; border-bottom:1px solid var(--border); vertical-align:middle; }
+.requests-table tbody tr:hover{ background: linear-gradient(90deg, #fff, #fbfdff); }
+
+.requests-table tbody tr:nth-child(even){ background: #ffffff; }
+.requests-table tbody tr:nth-child(odd){ background: #fcfeff; }
+
+.requests-table .small{ font-size:0.9rem; color:var(--muted); }
+.requests-table .status-pill{ display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; font-weight:700; font-size:0.85rem; }
+.status-pending{ background:#fff7e6; color:#92400e; border:1px solid #ffedd5; }
+.status-accepted{ background:var(--accent-weak); color:#034f7a; border:1px solid #cfeffd; }
+.status-completed{ background:#ecfdf5; color:#065f46; border:1px solid #bbf7d0; }
+.status-rejected{ background:#fff1f2; color:#9f1239; border:1px solid #ffd6dd; }
+
+.requests-table .meta-title{ font-weight:700; margin-bottom:4px; }
+.requests-table .muted{ color:var(--muted); font-size:0.95rem; }
+
+.mt-1{ margin-top:12px; }
+.btn-ghost{ display:inline-block; padding:8px 12px; border-radius:8px; background:transparent; border:1px solid var(--border); color:var(--text); text-decoration:none; }
+
+/* Actions column */
+.action-cell{ display:flex; gap:8px; align-items:center; }
+.action-cell .btn{ padding:8px 12px; border-radius:8px; font-weight:600; }
+
+/* Responsive: switch to card list on small screens */
+@media (max-width:900px){
+  .requests-table table, .requests-table thead, .requests-table tbody, .requests-table th, .requests-table td, .requests-table tr{ display:block; }
+  .requests-table thead{ display:none; }
+  .requests-table tbody tr{ margin:10px 0; background:var(--card); border-radius:10px; box-shadow:0 6px 18px rgba(12,22,40,0.04); padding:12px; }
+  .requests-table tbody td{ display:flex; justify-content:space-between; padding:8px 10px; border-bottom:none; }
+  .requests-table tbody td:before{ content:attr(data-label); font-weight:700; color:var(--muted); margin-right:8px; }
+}
+
+/* doctor note formatting */
+.doctor-note{ white-space:pre-wrap; font-size:0.95rem; color:#111827; }
+
+/* Print-friendly */
+@media print{
+  body{ background:#fff; }
+  .requests-table table{ box-shadow:none; }
+}

@@ -1,0 +1,234 @@
+/* manage_doctor.css
+     Styles for the "Quản lý Bác sĩ" admin view - UPGRADED VERSION
+     - Significantly Larger typography, clear borders, spacious layout
+     - Enhanced buttons and form aesthetics
+*/
+:root {
+    /* Color Palette for Doctor/Admin (Blue/Cyan) */
+    --doc-bg: #f0f4f8; /* Very light */
+    --doc-surface: #ffffff;
+    --doc-text: #1e293b; /* Darker text */
+    --doc-muted: #475569;
+    --doc-primary: #0f4c81; /* Darker Blue Primary */
+    --doc-accent: #0ea5e9;  /* Stronger Cyan Accent */
+    --doc-danger: #e21b4a; /* Stronger Red/Danger */
+    --doc-border: #a8b6c8; /* Darker border for table grid */
+    --doc-border-light: #e2e8f0;
+    --doc-radius: 10px;
+    --doc-shadow-sm: 0 3px 8px rgba(0, 0, 0, 0.06);
+    --doc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.12);
+    --doc-container: 1100px; /* slightly smaller container */
+}
+
+body.manage-doctor {
+    background: var(--doc-bg);
+    color: var(--doc-text);
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    line-height: 1.6;
+}
+
+.container-doctor{ 
+    max-width:var(--doc-container); 
+    margin:28px auto; /* reduced margin */
+    padding:0 20px; /* reduced padding */
+}
+
+/* Headings */
+h2 {
+    font-size: 1.8rem; /* reduced page title */
+    color: var(--doc-primary);
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+/* Success Message */
+.success {
+        background-color: #d1fae5;
+        color: #065f46; 
+        border: 2px solid #34d399; 
+        padding: 18px 25px; 
+        border-radius: 10px;
+        margin-bottom: 25px;
+        font-weight: 700; 
+        font-size: 1.1rem; 
+}
+
+
+/* General Button Styles (Used for Refresh and Back to Dashboard) */
+.btn { 
+    display:inline-flex; 
+    align-items:center; 
+    justify-content:center; 
+    padding:10px 18px; /* reduced button size */
+    border-radius:8px; 
+    font-weight:700; 
+    cursor:pointer; 
+    border:2px solid transparent; 
+    transition: all 0.18s ease;
+    text-decoration: none;
+    font-size: 0.98rem;
+    margin-right: 10px;
+}
+.btn-primary{ 
+    background:var(--doc-primary);
+    color:#fff; 
+    box-shadow:0 8px 20px rgba(15, 76, 129, 0.3); 
+    border-color: var(--doc-primary);
+}
+.btn-primary:hover {
+        background: #0f6c99;
+        transform: translateY(-2px);
+        box-shadow:0 10px 25px rgba(15, 76, 129, 0.4);
+}
+.btn-ghost{ 
+    background:var(--doc-surface);
+    border:1px solid var(--doc-border-light); 
+    color:var(--doc-text);
+    box-shadow:var(--doc-shadow-sm);
+}
+.btn-ghost:hover {
+        background: #f0f4f8;
+        border-color: var(--doc-primary);
+        color: var(--doc-primary);
+}
+.btn-danger{ 
+    background:var(--doc-danger);
+    color:#fff;
+    border-color: var(--doc-danger);
+    box-shadow:0 8px 20px rgba(226, 27, 74, 0.3); 
+}
+.btn-danger:hover {
+        background: #c9113d;
+        transform: translateY(-2px);
+        box-shadow:0 10px 25px rgba(226, 27, 74, 0.4); 
+}
+
+
+/* Table styles - tuned larger with visible borders */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Closed grid */
+    border-spacing: 0;
+    margin-top: 18px;
+    background: var(--doc-surface);
+    border: 1px solid var(--doc-border); /* lighter outer border */
+    border-radius: var(--doc-radius);
+    overflow: hidden;
+    box-shadow: var(--doc-shadow-sm); /* subtle shadow */
+}
+thead th { 
+        background:#eef7ff; /* Highlighted header background */
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 1.05rem;
+}
+th, td { 
+    padding: 12px 14px; /* reduced padding */
+    border: 1px solid var(--doc-border-light); /* cell border */
+    text-align: left; 
+    font-size: 0.98rem; /* normal font size */
+    vertical-align: middle;
+}
+tbody tr:hover td { 
+  background: #f7fcff; 
+}
+
+/* Action Buttons in Table */
+td .btn {
+    padding: 10px 15px; /* Nút trong bảng nhỏ hơn một chút so với nút tiêu đề */
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-right: 8px;
+    border: 2px solid;
+}
+td .btn[href*="edit"] { /* Nút Sửa */
+    background: #e0f2fe;
+    color: var(--doc-primary);
+    border-color: var(--doc-primary);
+}
+td .btn[href*="edit"]:hover {
+    background: var(--doc-primary);
+    color: #fff;
+}
+td form button.btn-ghost { /* Nút Xóa */
+    background: #ffe4e6;
+    color: var(--doc-danger);
+    border-color: var(--doc-danger);
+}
+td form button.btn-ghost:hover {
+    background: var(--doc-danger);
+    color: #fff;
+}
+
+/* Ensure action buttons are grouped and inline to avoid overlap */
+.table-actions{ display:flex; gap:8px; align-items:center; justify-content:flex-end; }
+td .table-actions .btn { margin: 0; }
+td form button.btn-ghost { box-shadow: none; display:inline-flex; vertical-align:middle; }
+
+/* Create Doctor Form Styles */
+.container-doctor h3 {
+    font-size: 1.8rem;
+    color: var(--doc-accent);
+    margin-top: 50px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--doc-border-light);
+    padding-bottom: 15px;
+}
+form {
+    background: var(--doc-surface);
+    padding: 30px;
+    border-radius: var(--doc-radius);
+    border: 1px solid var(--doc-border-light);
+    box-shadow: var(--doc-shadow-sm);
+    max-width: 600px;
+}
+.form-row {
+    margin-bottom: 20px;
+}
+.form-row label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--doc-text);
+    font-size: 1rem;
+}
+.form-row input[type="text"], .form-row input[type="email"] {
+    width: 100%;
+    padding: 14px 18px; /* Tăng kích thước input */
+    border-radius: 8px;
+    border: 2px solid var(--doc-border-light);
+    background: #f9fafb;
+    font-size: 1.05rem;
+    transition: all 0.2s;
+}
+.form-row input:focus {
+    border-color: var(--doc-primary);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+}
+.form-row button.btn-primary {
+    /* Đảm bảo nút Submit form to */
+    padding: 14px 30px;
+    font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container-doctor {
+        padding: 0 15px;
+    }
+    h2 {
+        font-size: 2rem;
+    }
+    th, td {
+        padding: 15px 15px;
+        font-size: 1rem;
+    }
+    table {
+        min-width: 100%;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
